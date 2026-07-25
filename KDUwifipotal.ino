@@ -7,7 +7,7 @@
 #include <EEPROM.h>
 
 // Default SSID name
-const char* SSID_NAME = "Free WiFi";
+const char* SSID_NAME = "KDU WIFI FREE";
 
 #define CREDS_TITLE "Captured Credentials"
 #define CLEAR_TITLE  "Cleared"
@@ -33,7 +33,7 @@ unsigned long bootTime=0, lastActivity=0, lastTick=0;
 DNSServer dnsServer;
 WebServer webServer(80);
 
-// ── helpers ──────────────────────────────────────────────────────────────────
+// â”€â”€ helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 String inputArg(String argName) {
   String a = webServer.arg(argName);
@@ -42,14 +42,14 @@ String inputArg(String argName) {
   return a.substring(0, 200);
 }
 
-// ── Page builder ─────────────────────────────────────────────────────────────
+// â”€â”€ Page builder â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 String pageBuilder(String bodyContent) {
   String css =
     "* { box-sizing: border-box; margin: 0; padding: 0; }"
     "body { font-family: Arial, sans-serif; background: #fff; display: flex; justify-content: center; padding-top: 10vh; }"
     ".container { width: 100%; max-width: 500px; padding: 20px; text-align: left; }"
-    ".logo-container { text-align: center; margin-bottom: 40px; }"
+    ".logo-container { text-align: left; margin-bottom: 40px; }"
     "h1 { font-size: 28px; color: #555; margin-bottom: 15px; font-weight: bold; }"
     "p { font-size: 16px; color: #666; margin-bottom: 30px; }"
     ".form-group { margin-bottom: 15px; display: flex; align-items: center; }"
@@ -68,7 +68,7 @@ String pageBuilder(String bodyContent) {
          "<body><div class='container'>" + bodyContent + "</div></body></html>";
 }
 
-// ── page content functions ────────────────────────────────────────────────────
+// â”€â”€ page content functions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 String logoHtml() {
   // Placeholder for KDU Logo - Replace the SVG below with an <img src='data:image/png;base64,..."> if you have the base64 string for the real logo
@@ -164,7 +164,7 @@ String clearPage() {
   return pageBuilder(body);
 }
 
-// ── LED blink ─────────────────────────────────────────────────────────────────
+// â”€â”€ LED blink â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 void BLINK() {
   for (int i = 0; i < 10; i++) {
@@ -173,7 +173,7 @@ void BLINK() {
   }
 }
 
-// ── setup ─────────────────────────────────────────────────────────────────────
+// â”€â”€ setup â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 void setup() {
   Serial.begin(115200);
@@ -225,7 +225,7 @@ void setup() {
   digitalWrite(BUILTIN_LED, HIGH);
 }
 
-// ── loop ──────────────────────────────────────────────────────────────────────
+// â”€â”€ loop â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 void loop() {
   if ((millis() - lastTick) > TICK_TIMER) { lastTick = millis(); }
