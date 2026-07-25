@@ -4,6 +4,10 @@ This is an ESP32-based Wi-Fi Captive Portal designed for the General Sir John Ko
 
 When a user connects to the broadcasted Wi-Fi network (`KDU WIFI FREE`), their device will automatically open a portal that prompts them to authenticate. The portal features a clean, responsive design styled with the KDU crest.
 
+> **Disclaimer:** This project is strictly for educational and authorized penetration testing purposes only. Use it only on your own networks and devices. Unauthorized use against others is illegal.
+
+---
+
 ## Screenshot
 ![Captive Portal Screenshot](output%20images/Screenshot%202026-07-25%20204710.png)
 
